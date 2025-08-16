@@ -6,10 +6,6 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
 
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
-import org.springframework.boot.test.context.SpringBootTest;
-
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -66,14 +62,13 @@ public class ProductRepositoryTest {
         }
     }
 
-
      //create a builder method to add products to the database
-        private Product createProduct(String name, double price, String category, boolean available) {
+        private void createProduct(String name, double price, String category, boolean available) {
             Product product = new Product();
             product.setName(name);
             product.setPrice(price);
             product.setCategory(category);
             product.setAvailable(available);
-            return productRepository.save(product);
+            productRepository.save(product);
         }
 }
