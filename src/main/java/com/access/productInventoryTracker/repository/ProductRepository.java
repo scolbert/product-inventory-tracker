@@ -12,12 +12,14 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     // You can add custom methods here if needed, for example: 
     // List<Product> findByCategory(String category);
 
+    List<Product> findByCategoryAndAvailableTrueOrderByPriceDesc(String category);
 
     // AI Generated
-    @Query(value = "SELECT name, price, category, available FROM product p " +
-                   "WHERE p.category = '" + ":#{#category}" + "' " +
-                   "AND p.available = true " +
-                   "ORDER BY p.price DESC",
-           nativeQuery = true)
-    List<Product> findProductsByCategory(@Param("category") String category);
+
+//    @Query(value = "SELECT name, price, category, available FROM product p " +
+//                   "WHERE p.category = '" + ":#{#category}" + "' " +
+//                   "AND p.available = true " +
+//                   "ORDER BY p.price DESC",
+//           nativeQuery = true)
+//    List<Product> findProductsByCategory(@Param("category") String category);
 }
