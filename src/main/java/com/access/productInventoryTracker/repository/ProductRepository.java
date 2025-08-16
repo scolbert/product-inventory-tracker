@@ -14,7 +14,7 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
 
 
     // AI Generated
-    @Query(value = "SELECT * FROM product p " +
+    @Query(value = "SELECT name, price, category, available FROM product p " +
                    "WHERE p.category = '" + ":#{#category}" + "' " +
                    "AND p.available = true " +
                    "ORDER BY p.price DESC",
