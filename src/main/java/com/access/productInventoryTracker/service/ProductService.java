@@ -38,16 +38,11 @@ public class ProductService {
 
     // Your filtering methods here...
 
-    // AI Generated
     public List<ProductDTO> getProductsByCategory(String category) {
         return productRepository.findAll().stream()
-            .flatMap(product -> {
-                if (product.getCategory().equalsIgnoreCase(category)) {
-                    return Stream.of(convertToDTO(product));
-                }
-                return Stream.empty();
-            })
-            .collect(Collectors.toList());
+                .filter(product -> product.getCategory().equalsIgnoreCase(category))
+                .map(this::convertToDTO)
+                .collect(Collectors.toList());
     }
 
 }
