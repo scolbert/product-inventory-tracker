@@ -7,6 +7,8 @@ import com.access.productInventoryTracker.repository.ProductRepository;
 import static org.mockito.Mockito.when;
 import java.util.Arrays;
 import java.util.List;
+
+import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -49,6 +51,19 @@ public class ProductServiceTest {
         when(productRepository.findAll()).thenReturn(mockProducts);
     }
 
-    // Your tests here...
+    // testGetProductByCategory_returnsProductsByCategoryUsingElectronics_whenHappyDay() {
+    @Test
+    public void testGetProductsByCategory_returnsProductsByCategoryUsingElectronics_whenHappyDay() {
+        setupMockProducts();
+
+        List<ProductDTO> electronicsProducts = productService.getProductsByCategory("Electronics");
+
+        assertEquals(5, electronicsProducts.size());
+        assertEquals("Laptop", electronicsProducts.get(0).getName());
+        assertEquals("Smartphone", electronicsProducts.get(1).getName());
+        assertEquals("Speaker", electronicsProducts.get(2).getName());
+        assertEquals("E-reader", electronicsProducts.get(3).getName());
+        assertEquals("Gaming Console", electronicsProducts.get(4).getName());
+    }
 
 }

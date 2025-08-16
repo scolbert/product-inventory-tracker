@@ -42,7 +42,7 @@ public class ProductService {
     public List<ProductDTO> getProductsByCategory(String category) {
         return productRepository.findAll().stream()
             .flatMap(product -> {
-                if (!product.getCategory().equalsIgnoreCase(category)) {
+                if (product.getCategory().equalsIgnoreCase(category)) {
                     return Stream.of(convertToDTO(product));
                 }
                 return Stream.empty();
