@@ -9,6 +9,4 @@ import java.util.List;
 public interface ProductRepository extends JpaRepository<Product, Long> {
     // You can add custom methods here if needed, for example: 
     List<Product> findByCategoryIgnoreCase(String category);
-
-    List<Product> findByCategoryAndAvailableTrueOrderByPriceDesc(String category);
 }
