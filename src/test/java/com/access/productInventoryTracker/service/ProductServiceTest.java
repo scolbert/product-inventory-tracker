@@ -4,6 +4,7 @@ import com.access.productInventoryTracker.dto.ProductDTO;
 import com.access.productInventoryTracker.model.Product;
 import com.access.productInventoryTracker.repository.ProductRepository;
 
+import static org.mockito.ArgumentMatchers.argThat;
 import static org.mockito.Mockito.when;
 import java.util.Arrays;
 import java.util.List;
@@ -26,32 +27,62 @@ public class ProductServiceTest {
 
     public void setupMockProducts() {
         List<Product> mockProducts = Arrays.asList(
-            new Product(1L, "Laptop", 1500.0, "Electronics", true),
-            new Product(2L, "Smartphone", 800.0, "Electronics", false),
-            new Product(3L, "Coffee Maker", 100.0, "Home Appliances", true),
-            new Product(4L, "Blender", 150.0, "Home Appliances", true),
-            new Product(5L, "T-Shirt", 30.0, "Apparel", true),
-            new Product(6L, "Jeans", 45.0, "Apparel", true),
-            new Product(7L, "Desk Lamp", 89.99, "Home Appliances", false),
-            new Product(8L, "Wall Art", 120.0, "Home Decor", true),
-            new Product(9L, "Sneakers", 75.0, "Apparel", true),
-            new Product(10L, "Wristwatch", 250.0, "Accessories", false),
-            new Product(11L, "Backpack", 60.0, "Accessories", true),
-            new Product(12L, "Microwave Oven", 99.0, "Home Appliances", false),
-            new Product(13L, "Floor Rug", 150.0, "Home Decor", true),
-            new Product(14L, "Speaker", 300.0, "Electronics", true),
-            new Product(15L, "E-reader", 200.0, "Electronics", false),
-            new Product(16L, "Gaming Console", 499.99, "Electronics", true),
-            new Product(17L, "Office Chair", 220.0, "Office Supplies", true),
-            new Product(18L, "Pen Set", 29.99, "Office Supplies", true),
-            new Product(19L, "Mountain Bike", 489.0, "Outdoor", true),
-            new Product(20L, "Camping Tent", 270.0, "Outdoor", false)
+                new Product(1L, "Laptop", 1500.0, "Electronics", true),
+                new Product(2L, "Smartphone", 800.0, "Electronics", false),
+                new Product(3L, "Coffee Maker", 100.0, "Home Appliances", true),
+                new Product(4L, "Blender", 150.0, "Home Appliances", true),
+                new Product(5L, "T-Shirt", 30.0, "Apparel", true),
+                new Product(6L, "Jeans", 45.0, "Apparel", true),
+                new Product(7L, "Desk Lamp", 89.99, "Home Appliances", false),
+                new Product(8L, "Wall Art", 120.0, "Home Decor", true),
+                new Product(9L, "Sneakers", 75.0, "Apparel", true),
+                new Product(10L, "Wristwatch", 250.0, "Accessories", false),
+                new Product(11L, "Backpack", 60.0, "Accessories", true),
+                new Product(12L, "Microwave Oven", 99.0, "Home Appliances", false),
+                new Product(13L, "Floor Rug", 150.0, "Home Decor", true),
+                new Product(14L, "Speaker", 300.0, "Electronics", true),
+                new Product(15L, "E-reader", 200.0, "Electronics", false),
+                new Product(16L, "Gaming Console", 499.99, "Electronics", true),
+                new Product(17L, "Office Chair", 220.0, "Office Supplies", true),
+                new Product(18L, "Pen Set", 29.99, "Office Supplies", true),
+                new Product(19L, "Mountain Bike", 489.0, "Outdoor", true),
+                new Product(20L, "Camping Tent", 270.0, "Outdoor", false)
         );
 
         when(productRepository.findAll()).thenReturn(mockProducts);
     }
 
-    // testGetProductByCategory_returnsProductsByCategoryUsingElectronics_whenHappyDay() {
+    public void setupMockElectronicsProducts() {
+        List<Product> mockElectronicsProducts = Arrays.asList(
+                new Product(1L, "Laptop", 1500.0, "Electronics", true),
+                new Product(2L, "Smartphone", 800.0, "Electronics", false),
+                new Product(14L, "Speaker", 300.0, "Electronics", true),
+                new Product(15L, "E-reader", 200.0, "Electronics", false),
+                new Product(16L, "Gaming Console", 499.99, "Electronics", true)
+        );
+
+        when(productRepository.findByCategoryIgnoreCase("Electronics")).thenReturn(mockElectronicsProducts);
+    }
+
+    public void setupMockHomeAppliancesProducts() {
+        List<Product> mockHomeApplianceProducts = Arrays.asList(
+                new Product(3L, "Coffee Maker", 100.0, "Home Appliances", true),
+                new Product(4L, "Blender", 150.0, "Home Appliances", true),
+                new Product(7L, "Desk Lamp", 89.99, "Home Appliances", false),
+                new Product(12L, "Microwave Oven", 99.0, "Home Appliances", false)
+                );
+
+        // Needed to use argThat because Mockito was not ignoring the case of my mixed case test and it was causing
+        // the test to fail
+        when(productRepository.findByCategoryIgnoreCase(
+                argThat(s -> s !=null && s.equalsIgnoreCase("Home Appliances"))
+        )).thenReturn(mockHomeApplianceProducts);
+    }
+
+    /*
+     ************************ getProductsByCategory tests  ***********************
+     */
+
     @Test
     public void testGetProductsByCategory_returnsProductsByCategoryUsingElectronics_whenHappyDay() {
         setupMockProducts();
@@ -66,6 +97,29 @@ public class ProductServiceTest {
         assertEquals("Gaming Console", electronicsProducts.get(4).getName());
     }
 
+    // I'm using 2 similar happy day scenarios on purpose. There are scenarios where a bug could cause the method to
+    // always assign the electronics category to products.
+    @Test
+    public void testGetProductsByCategory_returnsProductsByCategoryUsingHomeAppliances_whenHappyDay() {
+        setupMockProducts();
+
+        List<ProductDTO> homeAppliancesProducts = productService.getProductsByCategory("Home Appliances");
+
+        assertEquals(4, homeAppliancesProducts.size());
+        assertEquals("Coffee Maker", homeAppliancesProducts.get(0).getName());
+        assertEquals("Blender", homeAppliancesProducts.get(1).getName());
+        assertEquals("Desk Lamp", homeAppliancesProducts.get(2).getName());
+        assertEquals("Microwave Oven", homeAppliancesProducts.get(3).getName());
+    }
+
+    @Test
+    public void testGetProductByCategory_returnsEmptyList_whenCategoryIsNull() {
+        setupMockProducts();
+
+        List<ProductDTO> nullCategoryProducts = productService.getProductsByCategory(null);
+
+        assertEquals(0, nullCategoryProducts.size());
+    }
     @Test
     public void testGetProductByCategory_returnsEmptyList_whenCategoryIsEmpty() {
         setupMockProducts();
@@ -97,13 +151,75 @@ public class ProductServiceTest {
         assertEquals("Microwave Oven", mixedCaseCategoryProducts.get(3).getName());
     }
 
+    /*
+    ************************ getProductsByCategoryFast tests  ***********************
+    */
+
     @Test
-    public void testGetProductByCategory_returnsEmptyList_whenCategoryIsNull() {
+    public void testGetProductsByCategoryFast_returnsProductsByCategoryUsingElectronics_whenHappyDay() {
+        setupMockElectronicsProducts();
+
+        List<ProductDTO> electronicsProducts = productService.getProductsByCategoryFast("Electronics");
+
+        assertEquals(5, electronicsProducts.size());
+        assertEquals("Laptop", electronicsProducts.get(0).getName());
+        assertEquals("Smartphone", electronicsProducts.get(1).getName());
+        assertEquals("Speaker", electronicsProducts.get(2).getName());
+        assertEquals("E-reader", electronicsProducts.get(3).getName());
+        assertEquals("Gaming Console", electronicsProducts.get(4).getName());
+    }
+
+    // I'm using 2 similar happy day scenarios on purpose. There are scenarios where a bug could cause the method to
+    // always assign the electronics category to products.
+    @Test
+    public void testGetProductsByCategoryFast_returnsProductsByCategoryUsingHomeAppliances_whenHappyDay() {
+        setupMockHomeAppliancesProducts();
+
+        List<ProductDTO> homeAppliancesProducts = productService.getProductsByCategoryFast("Home Appliances");
+
+        assertEquals(4, homeAppliancesProducts.size());
+        assertEquals("Coffee Maker", homeAppliancesProducts.get(0).getName());
+        assertEquals("Blender", homeAppliancesProducts.get(1).getName());
+        assertEquals("Desk Lamp", homeAppliancesProducts.get(2).getName());
+        assertEquals("Microwave Oven", homeAppliancesProducts.get(3).getName());
+    }
+
+    @Test
+    public void testGetProductByCategoryFast_returnsEmptyList_whenCategoryIsNull() {
         setupMockProducts();
 
-        List<ProductDTO> nullCategoryProducts = productService.getProductsByCategory(null);
+        List<ProductDTO> nullCategoryProducts = productService.getProductsByCategoryFast(null);
 
         assertEquals(0, nullCategoryProducts.size());
     }
+    @Test
+    public void testGetProductByCategoryFast_returnsEmptyList_whenCategoryIsEmpty() {
+        setupMockProducts();
 
+        List<ProductDTO> emptyCategoryProducts = productService.getProductsByCategoryFast("");
+
+        assertEquals(0, emptyCategoryProducts.size());
+    }
+
+    @Test
+    public void testGetProductByCategoryFast_returnsEmptyList_whenCategoryDoesNotExist() {
+        setupMockProducts();
+
+        List<ProductDTO> nonExistentCategoryProducts = productService.getProductsByCategoryFast("NonExistentCategory");
+
+        assertEquals(0, nonExistentCategoryProducts.size());
+    }
+
+    @Test
+    public void testGetProductByCategoryFast_returnsProductsByCategory_whenCategoryIsMixedCase() {
+        setupMockHomeAppliancesProducts();
+
+        List<ProductDTO> mixedCaseCategoryProducts = productService.getProductsByCategoryFast("hOmE aPpLiAnCeS");
+
+        assertEquals(4, mixedCaseCategoryProducts.size());
+        assertEquals("Coffee Maker", mixedCaseCategoryProducts.get(0).getName());
+        assertEquals("Blender", mixedCaseCategoryProducts.get(1).getName());
+        assertEquals("Desk Lamp", mixedCaseCategoryProducts.get(2).getName());
+        assertEquals("Microwave Oven", mixedCaseCategoryProducts.get(3).getName());
+    }
 }
