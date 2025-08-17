@@ -19,18 +19,22 @@ public class ProductRepositoryTest {
     public void setUp() {
         // Clear the repository before each test
         productRepository.deleteAll();
+
+    }
+
+
+    // This test is not strictly necessary. It tests behavior provided by the Spring Repository and not my own code.
+    // I decided to include this one to show how I would have written it if I had to. Other tests that would belong in
+    // this class if I implemented the repository myself would include testing if category were empty, if category were
+    // null, if I used a non-existent category, case insensitivity, no products available, etc.
+
+    @Test
+    public void testFindByCategoryAndAvailableTrueOrderByPriceDesc_returnsOnlyAvailableProducts_whenHappyDay() {
         createProduct("Laptop", 1200.00, "Electronics", true);
         createProduct("Smartphone", 800.00, "Electronics", true);
         createProduct("Tablet", 600.00, "Electronics", false);
         createProduct("Headphones", 150.00, "Electronics", true);
-    }
 
-    // All of these tests are not strictly necessary. They are testing the Spring Repository and not my own code.
-    // However, the codebase started with logic that did these tasks. I decided to add them to show that I
-    // thought about these edge cases.
-
-    @Test
-    public void testFindByCategoryAndAvailableTrueOrderByPriceDesc_returnsOnlyAvailableProducts_whenHappyDay() {
         List<Product> products = productRepository.findByCategoryAndAvailableTrueOrderByPriceDesc("Electronics");
         List<String> expectedProductNames = List.of("Laptop", "Smartphone", "Headphones");
         List<String> UnexpectedProductNames = List.of("Tablet");
@@ -48,27 +52,14 @@ public class ProductRepositoryTest {
         }
     }
 
-    @Test
-    public void testFindByCategoryAndAvailableTrueOrderByPriceDesc_returnsProperlyOrderedList_whenHappyDay() {
-        List<Product> products = productRepository.findByCategoryAndAvailableTrueOrderByPriceDesc("Electronics");
 
-        // Assert that the list is not empty
-        assertFalse(products.isEmpty(), "Expected non-empty list of available products in Electronics category");
-
-        // Assert that the products are ordered by price in descending order
-        for (int i = 0; i < products.size() - 1; i++) {
-            assertTrue(products.get(i).getPrice() >= products.get(i + 1).getPrice(),
-                    "Products are not ordered by price in descending order");
-        }
+    //create a builder method to add products to the database
+    private void createProduct (String name,double price, String category,boolean available){
+        Product product = new Product();
+        product.setName(name);
+        product.setPrice(price);
+        product.setCategory(category);
+        product.setAvailable(available);
+        productRepository.save(product);
     }
-
-     //create a builder method to add products to the database
-        private void createProduct(String name, double price, String category, boolean available) {
-            Product product = new Product();
-            product.setName(name);
-            product.setPrice(price);
-            product.setCategory(category);
-            product.setAvailable(available);
-            productRepository.save(product);
-        }
 }
