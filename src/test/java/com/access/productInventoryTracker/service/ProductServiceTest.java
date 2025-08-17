@@ -222,4 +222,89 @@ public class ProductServiceTest {
         assertEquals("Desk Lamp", mixedCaseCategoryProducts.get(2).getName());
         assertEquals("Microwave Oven", mixedCaseCategoryProducts.get(3).getName());
     }
+
+    /*
+     ************************ getProductsByPriceRange tests  ***********************
+     */
+
+    @Test
+    public void testGetProductsByPriceRange_returnsProductsWithinPriceRange_whenHappyDay() {
+        setupMockProducts();
+
+        List<ProductDTO> productsInRange = productService.getProductsByPriceRange(50.0, 200.0);
+
+        assertEquals(9, productsInRange.size());
+        assertEquals("Coffee Maker", productsInRange.get(0).getName());
+        assertEquals("Blender", productsInRange.get(1).getName());
+        assertEquals("Desk Lamp", productsInRange.get(2).getName());
+        assertEquals("Wall Art", productsInRange.get(3).getName());
+        assertEquals("Sneakers", productsInRange.get(4).getName());
+        assertEquals("Backpack", productsInRange.get(5).getName());
+        assertEquals("Microwave Oven", productsInRange.get(6).getName());
+        assertEquals("Floor Rug", productsInRange.get(7).getName());
+        assertEquals("E-reader", productsInRange.get(8).getName());
+    }
+
+    @Test void testGetProductsByPriceRange_returnsEmptyList_whenNoProductsAreInTheRange() {
+        setupMockProducts();
+
+        List<ProductDTO> productsInRange = productService.getProductsByPriceRange(2000.0, 3000.0);
+
+        assertEquals(0, productsInRange.size());
+    }
+
+    @Test
+    void testGetProductsByPriceRange_returnsProduct_whenPriceRangeMatchesPrice() {
+        setupMockProducts();
+
+        List<ProductDTO> productsInRange = productService.getProductsByPriceRange(150.0, 150.0);
+
+        assertEquals(2, productsInRange.size());
+        assertEquals("Blender", productsInRange.get(0).getName());
+        assertEquals("Floor Rug", productsInRange.get(1).getName());
+    }
+
+    @Test
+    void testGetProductsByPriceRange_returnsEmptyList_whenMinPriceIsGreaterThanMaxPrice() {
+        setupMockProducts();
+
+        List<ProductDTO> productsInRange = productService.getProductsByPriceRange(300.0, 100.0);
+
+        assertEquals(0, productsInRange.size());
+    }
+
+    @Test
+    void testGetProductsByPriceRange_returnsRangeFromZeroToMax_whenMinPriceIsNegative() {
+        setupMockProducts();
+
+        List<ProductDTO> productsInRange = productService.getProductsByPriceRange(-50.0, 100.0);
+
+        assertEquals(8, productsInRange.size());
+        assertEquals("Coffee Maker", productsInRange.get(0).getName());
+        assertEquals("T-Shirt", productsInRange.get(1).getName());
+        assertEquals("Jeans", productsInRange.get(2).getName());
+        assertEquals("Desk Lamp", productsInRange.get(3).getName());
+        assertEquals("Sneakers", productsInRange.get(4).getName());
+        assertEquals("Backpack", productsInRange.get(5).getName());
+        assertEquals("Microwave Oven", productsInRange.get(6).getName());
+        assertEquals("Pen Set", productsInRange.get(7).getName());
+    }
+
+    @Test
+    void testGetProductsByPriceRange_returnsEmptyList_whenMaxPriceIsNegative() {
+        setupMockProducts();
+
+        List<ProductDTO> productsInRange = productService.getProductsByPriceRange(100.0, -100.0);
+
+        assertEquals(0, productsInRange.size());
+    }
+
+    @Test
+    void testGetProductsByPriceRange_returnsEmptyList_whenMinPriceAndMaxPriceAreNegative() {
+        setupMockProducts();
+
+        List<ProductDTO> productsInRange = productService.getProductsByPriceRange(-100.0, -50.0);
+
+        assertEquals(0, productsInRange.size());
+    }
 }

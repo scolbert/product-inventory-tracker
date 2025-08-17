@@ -54,4 +54,11 @@ public class ProductService {
                 .collect(Collectors.toList());
     }
 
+    public List<ProductDTO> getProductsByPriceRange(double minPrice, double maxPrice) {
+        return productRepository.findAll().stream()
+            .filter(product -> product.getPrice() >= minPrice && product.getPrice() <= maxPrice)
+            .map(this::convertToDTO)
+            .collect(Collectors.toList());
+    }
+
 }
