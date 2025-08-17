@@ -79,10 +79,38 @@ public class ProductServiceTest {
         )).thenReturn(mockHomeApplianceProducts);
     }
 
+    public void setupAvailableMockProducts() {
+        List<Product> mockProducts = Arrays.asList(
+                new Product(1L, "Laptop", 1500.0, "Electronics", true),
+                new Product(2L, "Smartphone", 800.0, "Electronics", true),
+                new Product(3L, "Coffee Maker", 100.0, "Home Appliances", true),
+                new Product(4L, "Blender", 150.0, "Home Appliances", true),
+                new Product(5L, "T-Shirt", 30.0, "Apparel", true)
+        );
+
+        when(productRepository.findAll()).thenReturn(mockProducts);
+    }
+
+
+
+    public void setupUnavailableMockProducts() {
+        List<Product> mockProducts = Arrays.asList(
+                new Product(1L, "Laptop", 1500.0, "Electronics", false),
+                new Product(2L, "Smartphone", 800.0, "Electronics", false),
+                new Product(3L, "Coffee Maker", 100.0, "Home Appliances", false),
+                new Product(4L, "Blender", 150.0, "Home Appliances", false),
+                new Product(5L, "T-Shirt", 30.0, "Apparel", false)
+        );
+
+        when(productRepository.findAll()).thenReturn(mockProducts);
+    }
+
     /*
      ************************ getProductsByCategory tests  ***********************
      */
 
+    // I don't trust this test since I am supplying it with the exact values it is returning. In order to really test
+    // this method, I would need to use a database because the filtering is happening there. But that isn't a unit test.
     @Test
     public void testGetProductsByCategory_returnsProductsByCategoryUsingElectronics_whenHappyDay() {
         setupMockProducts();
@@ -99,6 +127,9 @@ public class ProductServiceTest {
 
     // I'm using 2 similar happy day scenarios on purpose. There are scenarios where a bug could cause the method to
     // always assign the electronics category to products.
+
+    // I don't trust this test since I am supplying it with the exact values it is returning. In order to really test
+    // this method, I would need to use a database because the filtering is happening there. But that isn't a unit test.
     @Test
     public void testGetProductsByCategory_returnsProductsByCategoryUsingHomeAppliances_whenHappyDay() {
         setupMockProducts();
@@ -120,6 +151,7 @@ public class ProductServiceTest {
 
         assertEquals(0, nullCategoryProducts.size());
     }
+
     @Test
     public void testGetProductByCategory_returnsEmptyList_whenCategoryIsEmpty() {
         setupMockProducts();
@@ -307,4 +339,70 @@ public class ProductServiceTest {
 
         assertEquals(0, productsInRange.size());
     }
+
+    /*
+     ************************ getProductsByAvailability tests  ***********************
+     */
+
+    @Test
+    void testGetProductsByAvailability_returnsAvailableProducts_whenAvailabilityParameterIsTrue() {
+        setupMockProducts();
+        List<ProductDTO> availableProducts = productService.getProductsByAvailability(true);
+        assertEquals(14, availableProducts.size());
+        assertEquals("Laptop", availableProducts.get(0).getName());
+        assertEquals("Coffee Maker", availableProducts.get(1).getName());
+        assertEquals("Blender", availableProducts.get(2).getName());
+        assertEquals("T-Shirt", availableProducts.get(3).getName());
+        assertEquals("Jeans", availableProducts.get(4).getName());
+        assertEquals("Wall Art", availableProducts.get(5).getName());
+        assertEquals("Sneakers", availableProducts.get(6).getName());
+        assertEquals("Backpack", availableProducts.get(7).getName());
+        assertEquals("Floor Rug", availableProducts.get(8).getName());
+        assertEquals("Speaker", availableProducts.get(9).getName());
+        assertEquals("Gaming Console", availableProducts.get(10).getName());
+        assertEquals("Office Chair", availableProducts.get(11).getName());
+        assertEquals("Pen Set", availableProducts.get(12).getName());
+        assertEquals("Mountain Bike", availableProducts.get(13).getName());
+    }
+
+    @Test
+    void testGetProductsByAvailability_returnsUnavailableProducts_whenAvailabilityParameterIsFalse() {
+        setupMockProducts();
+        List<ProductDTO> unavailableProducts = productService.getProductsByAvailability(false);
+        assertEquals(6, unavailableProducts.size());
+        assertEquals("Smartphone", unavailableProducts.get(0).getName());
+        assertEquals("Desk Lamp", unavailableProducts.get(1).getName());
+        assertEquals("Wristwatch", unavailableProducts.get(2).getName());
+        assertEquals("Microwave Oven", unavailableProducts.get(3).getName());
+        assertEquals("E-reader", unavailableProducts.get(4).getName());
+        assertEquals("Camping Tent", unavailableProducts.get(5).getName());
+    }
+
+    @Test
+    void testGetProductsByAvailability_returnsEmptyList_whenNoProductsAreAvailable() {
+        setupUnavailableMockProducts();
+        List<ProductDTO> unavailableProducts = productService.getProductsByAvailability(true);
+        assertEquals(0, unavailableProducts.size());
+    }
+
+    @Test
+    void testGetProductsByAvailability_returnsEmptyList_whenNoUnavailableProducts() {
+        setupAvailableMockProducts();
+        List<ProductDTO> availableProducts = productService.getProductsByAvailability(false);
+        assertEquals(0, availableProducts.size());
+    }
+
+    @Test
+    void testGetProductsByAvailability_returnsEmptyList_whenProductListIsEmpty() {
+        when(productRepository.findAll()).thenReturn(Arrays.asList());
+
+        List<ProductDTO> emptyProducts = productService.getProductsByAvailability(true);
+        List<ProductDTO> emptyProductsFalse = productService.getProductsByAvailability(false);
+
+        assertEquals(0, emptyProducts.size());
+        assertEquals(0, emptyProductsFalse.size());
+    }
+
+
+
 }

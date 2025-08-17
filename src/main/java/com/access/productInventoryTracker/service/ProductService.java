@@ -61,4 +61,10 @@ public class ProductService {
             .collect(Collectors.toList());
     }
 
+    public List<ProductDTO> getProductsByAvailability(boolean isAvailable) {
+        return productRepository.findAll().stream()
+            .filter(product -> product.isAvailable() == isAvailable)
+            .map(this::convertToDTO)
+            .collect(Collectors.toList());
+    }
 }
