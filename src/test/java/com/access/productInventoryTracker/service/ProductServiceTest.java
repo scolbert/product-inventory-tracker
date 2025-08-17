@@ -66,4 +66,44 @@ public class ProductServiceTest {
         assertEquals("Gaming Console", electronicsProducts.get(4).getName());
     }
 
+    @Test
+    public void testGetProductByCategory_returnsEmptyList_whenCategoryIsEmpty() {
+        setupMockProducts();
+
+        List<ProductDTO> emptyCategoryProducts = productService.getProductsByCategory("");
+
+        assertEquals(0, emptyCategoryProducts.size());
+    }
+
+    @Test
+    public void testGetProductByCategory_returnsEmptyList_whenCategoryDoesNotExist() {
+        setupMockProducts();
+
+        List<ProductDTO> nonExistentCategoryProducts = productService.getProductsByCategory("NonExistentCategory");
+
+        assertEquals(0, nonExistentCategoryProducts.size());
+    }
+
+    @Test
+    public void testGetProductByCategory_returnsProductsByCategory_whenCategoryIsMixedCase() {
+        setupMockProducts();
+
+        List<ProductDTO> mixedCaseCategoryProducts = productService.getProductsByCategory("hOmE aPpLiAnCeS");
+
+        assertEquals(4, mixedCaseCategoryProducts.size());
+        assertEquals("Coffee Maker", mixedCaseCategoryProducts.get(0).getName());
+        assertEquals("Blender", mixedCaseCategoryProducts.get(1).getName());
+        assertEquals("Desk Lamp", mixedCaseCategoryProducts.get(2).getName());
+        assertEquals("Microwave Oven", mixedCaseCategoryProducts.get(3).getName());
+    }
+
+    @Test
+    public void testGetProductByCategory_returnsEmptyList_whenCategoryIsNull() {
+        setupMockProducts();
+
+        List<ProductDTO> nullCategoryProducts = productService.getProductsByCategory(null);
+
+        assertEquals(0, nullCategoryProducts.size());
+    }
+
 }
