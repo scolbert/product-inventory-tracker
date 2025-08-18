@@ -70,12 +70,12 @@ public class ProductServiceTest {
                 new Product(4L, "Blender", 150.0, "Home Appliances", true),
                 new Product(7L, "Desk Lamp", 89.99, "Home Appliances", false),
                 new Product(12L, "Microwave Oven", 99.0, "Home Appliances", false)
-                );
+        );
 
         // Needed to use argThat because Mockito was not ignoring the case of my mixed case test and it was causing
         // the test to fail
         when(productRepository.findByCategoryIgnoreCase(
-                argThat(s -> s !=null && s.equalsIgnoreCase("Home Appliances"))
+                argThat(s -> s != null && s.equalsIgnoreCase("Home Appliances"))
         )).thenReturn(mockHomeApplianceProducts);
     }
 
@@ -90,7 +90,6 @@ public class ProductServiceTest {
 
         when(productRepository.findAll()).thenReturn(mockProducts);
     }
-
 
 
     public void setupUnavailableMockProducts() {
@@ -109,8 +108,6 @@ public class ProductServiceTest {
      ************************ getProductsByCategory tests  ***********************
      */
 
-    // I don't trust this test since I am supplying it with the exact values it is returning. In order to really test
-    // this method, I would need to use a database because the filtering is happening there. But that isn't a unit test.
     @Test
     public void testGetProductsByCategory_returnsProductsByCategoryUsingElectronics_whenHappyDay() {
         setupMockProducts();
@@ -127,9 +124,6 @@ public class ProductServiceTest {
 
     // I'm using 2 similar happy day scenarios on purpose. There are scenarios where a bug could cause the method to
     // always assign the electronics category to products.
-
-    // I don't trust this test since I am supplying it with the exact values it is returning. In order to really test
-    // this method, I would need to use a database because the filtering is happening there. But that isn't a unit test.
     @Test
     public void testGetProductsByCategory_returnsProductsByCategoryUsingHomeAppliances_whenHappyDay() {
         setupMockProducts();
@@ -184,76 +178,12 @@ public class ProductServiceTest {
     }
 
     /*
-    ************************ getProductsByCategoryFast tests  ***********************
-    */
+     ************************ getProductsByCategoryFast tests  ***********************
+     */
 
-    @Test
-    public void testGetProductsByCategoryFast_returnsProductsByCategoryUsingElectronics_whenHappyDay() {
-        setupMockElectronicsProducts();
-
-        List<ProductDTO> electronicsProducts = productService.getProductsByCategoryFast("Electronics");
-
-        assertEquals(5, electronicsProducts.size());
-        assertEquals("Laptop", electronicsProducts.get(0).getName());
-        assertEquals("Smartphone", electronicsProducts.get(1).getName());
-        assertEquals("Speaker", electronicsProducts.get(2).getName());
-        assertEquals("E-reader", electronicsProducts.get(3).getName());
-        assertEquals("Gaming Console", electronicsProducts.get(4).getName());
-    }
-
-    // I'm using 2 similar happy day scenarios on purpose. There are scenarios where a bug could cause the method to
-    // always assign the electronics category to products.
-    @Test
-    public void testGetProductsByCategoryFast_returnsProductsByCategoryUsingHomeAppliances_whenHappyDay() {
-        setupMockHomeAppliancesProducts();
-
-        List<ProductDTO> homeAppliancesProducts = productService.getProductsByCategoryFast("Home Appliances");
-
-        assertEquals(4, homeAppliancesProducts.size());
-        assertEquals("Coffee Maker", homeAppliancesProducts.get(0).getName());
-        assertEquals("Blender", homeAppliancesProducts.get(1).getName());
-        assertEquals("Desk Lamp", homeAppliancesProducts.get(2).getName());
-        assertEquals("Microwave Oven", homeAppliancesProducts.get(3).getName());
-    }
-
-    @Test
-    public void testGetProductByCategoryFast_returnsEmptyList_whenCategoryIsNull() {
-        setupMockProducts();
-
-        List<ProductDTO> nullCategoryProducts = productService.getProductsByCategoryFast(null);
-
-        assertEquals(0, nullCategoryProducts.size());
-    }
-    @Test
-    public void testGetProductByCategoryFast_returnsEmptyList_whenCategoryIsEmpty() {
-        setupMockProducts();
-
-        List<ProductDTO> emptyCategoryProducts = productService.getProductsByCategoryFast("");
-
-        assertEquals(0, emptyCategoryProducts.size());
-    }
-
-    @Test
-    public void testGetProductByCategoryFast_returnsEmptyList_whenCategoryDoesNotExist() {
-        setupMockProducts();
-
-        List<ProductDTO> nonExistentCategoryProducts = productService.getProductsByCategoryFast("NonExistentCategory");
-
-        assertEquals(0, nonExistentCategoryProducts.size());
-    }
-
-    @Test
-    public void testGetProductByCategoryFast_returnsProductsByCategory_whenCategoryIsMixedCase() {
-        setupMockHomeAppliancesProducts();
-
-        List<ProductDTO> mixedCaseCategoryProducts = productService.getProductsByCategoryFast("hOmE aPpLiAnCeS");
-
-        assertEquals(4, mixedCaseCategoryProducts.size());
-        assertEquals("Coffee Maker", mixedCaseCategoryProducts.get(0).getName());
-        assertEquals("Blender", mixedCaseCategoryProducts.get(1).getName());
-        assertEquals("Desk Lamp", mixedCaseCategoryProducts.get(2).getName());
-        assertEquals("Microwave Oven", mixedCaseCategoryProducts.get(3).getName());
-    }
+    // Because the getProductsByCategoryFast method uses the database to filter products, it is tested as in integration
+    // test in ProductServiceIT.java. In order to test it here I would need to mock the results the database returned
+    // and that would not be a true test of how it filters. That would be a test of how my mock matches the results.
 
     /*
      ************************ getProductsByPriceRange tests  ***********************
@@ -277,7 +207,8 @@ public class ProductServiceTest {
         assertEquals("E-reader", productsInRange.get(8).getName());
     }
 
-    @Test void testGetProductsByPriceRange_returnsEmptyList_whenNoProductsAreInTheRange() {
+    @Test
+    void testGetProductsByPriceRange_returnsEmptyList_whenNoProductsAreInTheRange() {
         setupMockProducts();
 
         List<ProductDTO> productsInRange = productService.getProductsByPriceRange(2000.0, 3000.0);
@@ -402,7 +333,4 @@ public class ProductServiceTest {
         assertEquals(0, emptyProducts.size());
         assertEquals(0, emptyProductsFalse.size());
     }
-
-
-
 }
