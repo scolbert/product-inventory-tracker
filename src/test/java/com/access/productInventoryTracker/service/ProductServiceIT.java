@@ -22,7 +22,7 @@ public class ProductServiceIT {
      */
 
     @Test
-    void testGetProductsByCategoryFast_returnsProductsByCategoryUsingElectronics_whenHappyDayIT() {
+    void testGetProductsByCategoryFast_returnsAllElectronicsProducts_whenHappyDayIT() {
 
         List<ProductDTO> electronicsProducts = productService.getProductsByCategoryFast("Electronics");
 
@@ -37,7 +37,7 @@ public class ProductServiceIT {
     // I'm using 2 similar happy day scenarios on purpose. There are scenarios where a bug could cause the method to
     // always assign the electronics category to products.
     @Test
-    void testGetProductsByCategoryFast_returnsProductsByCategoryUsingHomeAppliances_whenHappyDay() {
+    void testGetProductsByCategoryFast_returnsAllHomeApplianceProducts_whenHappyDay() {
 
         List<ProductDTO> homeAppliancesProducts = productService.getProductsByCategoryFast("Home Appliances");
 
@@ -201,5 +201,3 @@ public class ProductServiceIT {
         assertEquals("Camping Tent", unavailableProducts.get(5).getName());
     }
 }
-
-

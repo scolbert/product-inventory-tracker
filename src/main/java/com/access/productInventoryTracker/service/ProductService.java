@@ -10,7 +10,15 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class ProductService {
-    
+    // The testing framework and instructions seemed to indicate that I should use getAll and then filter. This is not
+    // efficient for large datasets. A better approach would be to let the database do the filtering so we aren't processing
+    // the entire dataset every time. If the database was doing the filtering then the logic should be tested with an
+    // integration test. I wanted to demonstrate both methods. I have implemented the code both ways. If I were doing
+    // this in a production environment I would only use the faster approach.
+    //
+    // Methods that let the database do the filtering are suffixed with "Fast" and are tested in ProductServiceIT.
+    // The methods that filter the entire dataset are not suffixed and are tested in ProductServiceTest
+
     private final ProductRepository productRepository;
 
     public ProductService(ProductRepository productRepository) {
@@ -42,11 +50,6 @@ public class ProductService {
                 .map(this::convertToDTO)
                 .collect(Collectors.toList());
     }
-
-    // This is more efficient because filtering uses the database and takes advantage of indexing.
-    // The assignment asks me to test filtering, which I interpret as in-memory filtering.
-    // I implemented the other methods in memory to follow the instructions and included this DB example to show the
-    // scalable approach.
 
     public List<ProductDTO> getProductsByCategoryFast(String category) {
         return productRepository.findByCategoryIgnoreCase(category).stream()

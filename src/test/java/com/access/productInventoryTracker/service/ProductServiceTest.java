@@ -134,7 +134,7 @@ public class ProductServiceTest {
      */
 
     @Test
-    void testGetProductsByCategory_returnsProductsByCategoryUsingElectronics_whenHappyDay() {
+    void testGetProductsByCategory_returnsAllElectronicsProducts_whenHappyDay() {
         setupMockProducts();
 
         List<ProductDTO> electronicsProducts = productService.getProductsByCategory("Electronics");
@@ -150,7 +150,7 @@ public class ProductServiceTest {
     // I'm using 2 similar happy day scenarios on purpose. There are scenarios where a bug could cause only one category
     // to be returned.
     @Test
-    void testGetProductsByCategory_returnsProductsByCategoryUsingHomeAppliances_whenHappyDay() {
+    void testGetProductsByCategory_returnsAllHomeApplianceProducts_whenHappyDay() {
         setupMockProducts();
 
         List<ProductDTO> homeAppliancesProducts = productService.getProductsByCategory("Home Appliances");
@@ -343,7 +343,7 @@ public class ProductServiceTest {
 
     @Test
     void testGetProductsByAvailability_returnsEmptyList_whenProductListIsEmpty() {
-        when(productRepository.findAll()).thenReturn(List.of());
+        when(productRepository.findAll()).thenReturn(List.of()); // this line is not necessary because the default mock would return empty... but it reads better with this here.
 
         List<ProductDTO> emptyProducts = productService.getProductsByAvailability(true);
         List<ProductDTO> emptyProductsFalse = productService.getProductsByAvailability(false);
