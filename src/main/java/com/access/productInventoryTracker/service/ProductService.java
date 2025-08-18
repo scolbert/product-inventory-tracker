@@ -61,9 +61,21 @@ public class ProductService {
             .collect(Collectors.toList());
     }
 
+    public List<ProductDTO> getProductsByPriceRangeFast(double minPrice, double maxPrice) {
+        return productRepository.findByPriceBetween(minPrice, maxPrice).stream()
+            .map(this::convertToDTO)
+            .collect(Collectors.toList());
+    }
+
     public List<ProductDTO> getProductsByAvailability(boolean isAvailable) {
         return productRepository.findAll().stream()
             .filter(product -> product.isAvailable() == isAvailable)
+            .map(this::convertToDTO)
+            .collect(Collectors.toList());
+    }
+
+    public List<ProductDTO> getProductsByAvailabilityFast(boolean isAvailable) {
+        return productRepository.findByAvailable(isAvailable).stream()
             .map(this::convertToDTO)
             .collect(Collectors.toList());
     }

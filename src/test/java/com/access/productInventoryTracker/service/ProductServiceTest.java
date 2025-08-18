@@ -52,33 +52,6 @@ public class ProductServiceTest {
         when(productRepository.findAll()).thenReturn(mockProducts);
     }
 
-    void setupMockElectronicsProducts() {
-        List<Product> mockElectronicsProducts = Arrays.asList(
-                new Product(1L, "Laptop", 1500.0, "Electronics", true),
-                new Product(2L, "Smartphone", 800.0, "Electronics", false),
-                new Product(14L, "Speaker", 300.0, "Electronics", true),
-                new Product(15L, "E-reader", 200.0, "Electronics", false),
-                new Product(16L, "Gaming Console", 499.99, "Electronics", true)
-        );
-
-        when(productRepository.findByCategoryIgnoreCase("Electronics")).thenReturn(mockElectronicsProducts);
-    }
-
-    void setupMockHomeAppliancesProducts() {
-        List<Product> mockHomeApplianceProducts = Arrays.asList(
-                new Product(3L, "Coffee Maker", 100.0, "Home Appliances", true),
-                new Product(4L, "Blender", 150.0, "Home Appliances", true),
-                new Product(7L, "Desk Lamp", 89.99, "Home Appliances", false),
-                new Product(12L, "Microwave Oven", 99.0, "Home Appliances", false)
-        );
-
-        // Needed to use argThat because Mockito was not ignoring the case of my mixed case test and it was causing
-        // the test to fail
-        when(productRepository.findByCategoryIgnoreCase(
-                argThat(s -> s != null && s.equalsIgnoreCase("Home Appliances"))
-        )).thenReturn(mockHomeApplianceProducts);
-    }
-
     void setupAvailableMockProducts() {
         List<Product> mockProducts = Arrays.asList(
                 new Product(1L, "Laptop", 1500.0, "Electronics", true),
@@ -90,7 +63,6 @@ public class ProductServiceTest {
 
         when(productRepository.findAll()).thenReturn(mockProducts);
     }
-
 
     void setupUnavailableMockProducts() {
         List<Product> mockProducts = Arrays.asList(
@@ -122,8 +94,8 @@ public class ProductServiceTest {
         assertEquals("Gaming Console", electronicsProducts.get(4).getName());
     }
 
-    // I'm using 2 similar happy day scenarios on purpose. There are scenarios where a bug could cause the method to
-    // always assign the electronics category to products.
+    // I'm using 2 similar happy day scenarios on purpose. There are scenarios where a bug could cause only one category
+    // to be returned.
     @Test
     void testGetProductsByCategory_returnsProductsByCategoryUsingHomeAppliances_whenHappyDay() {
         setupMockProducts();
