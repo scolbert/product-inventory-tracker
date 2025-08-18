@@ -20,12 +20,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class ProductServiceTest {
 
     @Mock
-    private ProductRepository productRepository;
+    ProductRepository productRepository;
 
     @InjectMocks
-    private ProductService productService;
+    ProductService productService;
 
-    public void setupMockProducts() {
+    void setupMockProducts() {
         List<Product> mockProducts = Arrays.asList(
                 new Product(1L, "Laptop", 1500.0, "Electronics", true),
                 new Product(2L, "Smartphone", 800.0, "Electronics", false),
@@ -52,7 +52,7 @@ public class ProductServiceTest {
         when(productRepository.findAll()).thenReturn(mockProducts);
     }
 
-    public void setupMockElectronicsProducts() {
+    void setupMockElectronicsProducts() {
         List<Product> mockElectronicsProducts = Arrays.asList(
                 new Product(1L, "Laptop", 1500.0, "Electronics", true),
                 new Product(2L, "Smartphone", 800.0, "Electronics", false),
@@ -64,7 +64,7 @@ public class ProductServiceTest {
         when(productRepository.findByCategoryIgnoreCase("Electronics")).thenReturn(mockElectronicsProducts);
     }
 
-    public void setupMockHomeAppliancesProducts() {
+    void setupMockHomeAppliancesProducts() {
         List<Product> mockHomeApplianceProducts = Arrays.asList(
                 new Product(3L, "Coffee Maker", 100.0, "Home Appliances", true),
                 new Product(4L, "Blender", 150.0, "Home Appliances", true),
@@ -79,7 +79,7 @@ public class ProductServiceTest {
         )).thenReturn(mockHomeApplianceProducts);
     }
 
-    public void setupAvailableMockProducts() {
+    void setupAvailableMockProducts() {
         List<Product> mockProducts = Arrays.asList(
                 new Product(1L, "Laptop", 1500.0, "Electronics", true),
                 new Product(2L, "Smartphone", 800.0, "Electronics", true),
@@ -92,7 +92,7 @@ public class ProductServiceTest {
     }
 
 
-    public void setupUnavailableMockProducts() {
+    void setupUnavailableMockProducts() {
         List<Product> mockProducts = Arrays.asList(
                 new Product(1L, "Laptop", 1500.0, "Electronics", false),
                 new Product(2L, "Smartphone", 800.0, "Electronics", false),
@@ -109,7 +109,7 @@ public class ProductServiceTest {
      */
 
     @Test
-    public void testGetProductsByCategory_returnsProductsByCategoryUsingElectronics_whenHappyDay() {
+    void testGetProductsByCategory_returnsProductsByCategoryUsingElectronics_whenHappyDay() {
         setupMockProducts();
 
         List<ProductDTO> electronicsProducts = productService.getProductsByCategory("Electronics");
@@ -125,7 +125,7 @@ public class ProductServiceTest {
     // I'm using 2 similar happy day scenarios on purpose. There are scenarios where a bug could cause the method to
     // always assign the electronics category to products.
     @Test
-    public void testGetProductsByCategory_returnsProductsByCategoryUsingHomeAppliances_whenHappyDay() {
+    void testGetProductsByCategory_returnsProductsByCategoryUsingHomeAppliances_whenHappyDay() {
         setupMockProducts();
 
         List<ProductDTO> homeAppliancesProducts = productService.getProductsByCategory("Home Appliances");
@@ -138,7 +138,7 @@ public class ProductServiceTest {
     }
 
     @Test
-    public void testGetProductByCategory_returnsEmptyList_whenCategoryIsNull() {
+    void testGetProductByCategory_returnsEmptyList_whenCategoryIsNull() {
         setupMockProducts();
 
         List<ProductDTO> nullCategoryProducts = productService.getProductsByCategory(null);
@@ -147,7 +147,7 @@ public class ProductServiceTest {
     }
 
     @Test
-    public void testGetProductByCategory_returnsEmptyList_whenCategoryIsEmpty() {
+    void testGetProductByCategory_returnsEmptyList_whenCategoryIsEmpty() {
         setupMockProducts();
 
         List<ProductDTO> emptyCategoryProducts = productService.getProductsByCategory("");
@@ -156,7 +156,7 @@ public class ProductServiceTest {
     }
 
     @Test
-    public void testGetProductByCategory_returnsEmptyList_whenCategoryDoesNotExist() {
+    void testGetProductByCategory_returnsEmptyList_whenCategoryDoesNotExist() {
         setupMockProducts();
 
         List<ProductDTO> nonExistentCategoryProducts = productService.getProductsByCategory("NonExistentCategory");
@@ -165,7 +165,7 @@ public class ProductServiceTest {
     }
 
     @Test
-    public void testGetProductByCategory_returnsProductsByCategory_whenCategoryIsMixedCase() {
+    void testGetProductByCategory_returnsProductsByCategory_whenCategoryIsMixedCase() {
         setupMockProducts();
 
         List<ProductDTO> mixedCaseCategoryProducts = productService.getProductsByCategory("hOmE aPpLiAnCeS");
@@ -190,7 +190,7 @@ public class ProductServiceTest {
      */
 
     @Test
-    public void testGetProductsByPriceRange_returnsProductsWithinPriceRange_whenHappyDay() {
+    void testGetProductsByPriceRange_returnsProductsWithinPriceRange_whenHappyDay() {
         setupMockProducts();
 
         List<ProductDTO> productsInRange = productService.getProductsByPriceRange(50.0, 200.0);

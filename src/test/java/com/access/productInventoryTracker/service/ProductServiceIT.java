@@ -15,11 +15,11 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class ProductServiceIT {
 
     @Autowired
-    private ProductService productService;
+    ProductService productService;
 
 
     @Test
-    public void testGetProductsByCategoryFast_returnsProductsByCategoryUsingElectronics_whenHappyDayIT() {
+    void testGetProductsByCategoryFast_returnsProductsByCategoryUsingElectronics_whenHappyDayIT() {
 
         List<ProductDTO> electronicsProducts = productService.getProductsByCategoryFast("Electronics");
 
@@ -34,7 +34,7 @@ public class ProductServiceIT {
     // I'm using 2 similar happy day scenarios on purpose. There are scenarios where a bug could cause the method to
     // always assign the electronics category to products.
     @Test
-    public void testGetProductsByCategoryFast_returnsProductsByCategoryUsingHomeAppliances_whenHappyDay() {
+    void testGetProductsByCategoryFast_returnsProductsByCategoryUsingHomeAppliances_whenHappyDay() {
 
         List<ProductDTO> homeAppliancesProducts = productService.getProductsByCategoryFast("Home Appliances");
 
@@ -46,14 +46,14 @@ public class ProductServiceIT {
     }
 
     @Test
-    public void testGetProductByCategoryFast_returnsEmptyList_whenCategoryIsNull() {
+    void testGetProductByCategoryFast_returnsEmptyList_whenCategoryIsNull() {
 
         List<ProductDTO> nullCategoryProducts = productService.getProductsByCategoryFast(null);
 
         assertEquals(0, nullCategoryProducts.size());
     }
     @Test
-    public void testGetProductByCategoryFast_returnsEmptyList_whenCategoryIsEmpty() {
+    void testGetProductByCategoryFast_returnsEmptyList_whenCategoryIsEmpty() {
 
         List<ProductDTO> emptyCategoryProducts = productService.getProductsByCategoryFast("");
 
@@ -61,7 +61,7 @@ public class ProductServiceIT {
     }
 
     @Test
-    public void testGetProductByCategoryFast_returnsEmptyList_whenCategoryDoesNotExist() {
+    void testGetProductByCategoryFast_returnsEmptyList_whenCategoryDoesNotExist() {
 
         List<ProductDTO> nonExistentCategoryProducts = productService.getProductsByCategoryFast("NonExistentCategory");
 
@@ -69,7 +69,7 @@ public class ProductServiceIT {
     }
 
     @Test
-    public void testGetProductByCategoryFast_returnsProductsByCategory_whenCategoryIsMixedCase() {
+    void testGetProductByCategoryFast_returnsProductsByCategory_whenCategoryIsMixedCase() {
 
         List<ProductDTO> mixedCaseCategoryProducts = productService.getProductsByCategoryFast("hOmE aPpLiAnCeS");
 
@@ -80,3 +80,31 @@ public class ProductServiceIT {
         assertEquals("Microwave Oven", mixedCaseCategoryProducts.get(3).getName());
     }
 }
+
+//TODO Use Lombok
+//
+//TODO convert all filtering to be done in the database
+//TODO remove comments and extra filtering logic. Remove 'fast' keyword.
+//TODO make sure that tests still make sense after removing the 'fast' keyword and extra filtering logic.
+//
+//TODO check for miss test cases
+//TODO check for sloppy or unclean code
+//TODO check for code smells
+//TODO check for performance issues
+//TODO check for bugs
+//TODO check for best practices
+//TODO check for suboptimal code
+//TODO Check for better error handling
+//TODO check for formatting or code style issues
+//TODO check for more robust validation
+//TODO check for improved naming conventions
+//TODO check for enhanced code organization
+//TODO check for better test coverage
+//TODO check for security issues
+//TODO check for other issues
+//TODO consider if I should change code to use a database for filtering
+//TODO consider if I should change tests to use a database for filter testing
+//TODO use AI to make comments more clear
+// TODO is injectMocks the right way to add the product service here? We are testing ProductService so we shouldn't be using a mock.
+// TODO remove public keyword from tests
+
