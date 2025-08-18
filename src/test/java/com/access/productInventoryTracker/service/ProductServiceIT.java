@@ -202,27 +202,3 @@ public class ProductServiceIT {
     }
 }
 
-//TODO convert all filtering to be done in the database
-//TODO remove comments and extra filtering logic. Remove 'fast' keyword.
-//TODO make sure that tests still make sense after removing the 'fast' keyword and extra filtering logic.
-//
-//TODO check for miss test cases
-//TODO check for sloppy or unclean code
-//TODO check for code smells
-//TODO check for performance issues
-//TODO check for bugs
-//TODO check for best practices
-//TODO check for suboptimal code
-//TODO Check for better error handling
-//TODO check for formatting or code style issues
-//TODO check for more robust validation
-//TODO check for improved naming conventions
-//TODO check for enhanced code organization
-//TODO check for better test coverage
-//TODO check for security issues
-//TODO check for other issues
-//TODO consider if I should change code to use a database for filtering
-//TODO consider if I should change tests to use a database for filter testing
-//TODO use AI to make comments more clear
-
-//TODO test getAllProducts

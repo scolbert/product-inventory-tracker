@@ -76,6 +76,16 @@ public class ProductServiceTest {
     }
 
     /*
+     ************************ Note about methods ending in the word "Fast"  ***********************
+     * Because the 'Fast' methods do the filtering in the database, they are tested as integration tests. They can be found
+     * in ProductServiceIT.java.
+     *
+     * Normally I would only use the Fast methods but the assignment instructions and testing framework were geared
+     * towards in-memory filtering. Rewriting everything could make it hard for you to compare my answers with other
+     * candidates, therefore I decided to implement both approaches.
+     */
+
+    /*
      ************************ getProductsByCategory tests  ***********************
      */
 
@@ -148,13 +158,6 @@ public class ProductServiceTest {
         assertEquals("Microwave Oven", mixedCaseCategoryProducts.get(3).getName());
     }
 
-    /*
-     ************************ getProductsByCategoryFast tests  ***********************
-     */
-
-    // Because the getProductsByCategoryFast method uses the database to filter products, it is tested as in integration
-    // test in ProductServiceIT.java. In order to test it here I would need to mock the results the database returned
-    // and that would not be a true test of how it filters. That would be a test of how my mock matches the results.
 
     /*
      ************************ getProductsByPriceRange tests  ***********************
