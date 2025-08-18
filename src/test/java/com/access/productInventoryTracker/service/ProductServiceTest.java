@@ -86,6 +86,50 @@ public class ProductServiceTest {
      */
 
     /*
+     ************************ getAllProducts tests  ***********************
+     */
+    @Test
+    void testGetAllProducts_returnsAllProducts_whenHappyDay() {
+        setupMockProducts();
+
+        List<ProductDTO> allProducts = productService.getAllProducts();
+
+        assertEquals(20, allProducts.size());
+        assertEquals("Laptop", allProducts.get(0).getName());
+        assertEquals("Smartphone", allProducts.get(1).getName());
+        assertEquals("Coffee Maker", allProducts.get(2).getName());
+        assertEquals("Blender", allProducts.get(3).getName());
+        assertEquals("T-Shirt", allProducts.get(4).getName());
+        assertEquals("Jeans", allProducts.get(5).getName());
+        assertEquals("Desk Lamp", allProducts.get(6).getName());
+        assertEquals("Wall Art", allProducts.get(7).getName());
+        assertEquals("Sneakers", allProducts.get(8).getName());
+        assertEquals("Wristwatch", allProducts.get(9).getName());
+        assertEquals("Backpack", allProducts.get(10).getName());
+        assertEquals("Microwave Oven", allProducts.get(11).getName());
+        assertEquals("Floor Rug", allProducts.get(12).getName());
+        assertEquals("Speaker", allProducts.get(13).getName());
+        assertEquals("E-reader", allProducts.get(14).getName());
+        assertEquals("Gaming Console", allProducts.get(15).getName());
+        assertEquals("Office Chair", allProducts.get(16).getName());
+        assertEquals("Pen Set", allProducts.get(17).getName());
+        assertEquals("Mountain Bike", allProducts.get(18).getName());
+        assertEquals("Camping Tent", allProducts.get(19).getName());
+    }
+
+    @Test
+    void testGetAllProducts_returnsEmptyList_whenNoProductsAvailable() {
+        when(productRepository.findAll()).thenReturn(List.of());
+
+        List<ProductDTO> allProducts = productService.getAllProducts();
+
+        assertEquals(0, allProducts.size());
+    }
+
+
+
+
+    /*
      ************************ getProductsByCategory tests  ***********************
      */
 
@@ -299,7 +343,7 @@ public class ProductServiceTest {
 
     @Test
     void testGetProductsByAvailability_returnsEmptyList_whenProductListIsEmpty() {
-        when(productRepository.findAll()).thenReturn(Arrays.asList());
+        when(productRepository.findAll()).thenReturn(List.of());
 
         List<ProductDTO> emptyProducts = productService.getProductsByAvailability(true);
         List<ProductDTO> emptyProductsFalse = productService.getProductsByAvailability(false);
